@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Premium Services</title>
+    <style>
+        body { background: linear-gradient(135deg, #111111, #1a1a1a); color: white; padding: 20px; text-align: center; font-family: sans-serif; }
+        .box { background: #222; padding: 20px; border-radius: 12px; margin: 15px auto; max-width: 350px; box-shadow: 0 4px 10px rgba(255,255,255,0.05); }
+        .order-btn { background: #0088cc; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; }
+        .back-btn { background: #333; color: #ccc; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        .modal-content { background: #1e1e1e; padding: 20px; border-radius: 16px; max-width: 360px; width: 100%; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.5); overflow-y: auto; max-height: 90vh; }
+        .modal h3 { margin-top: 0; color: #25f4ee; text-align: center; }
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 13px; color: #aaa; margin-bottom: 5px; }
+        .input-group input, .input-group select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #2b2b2b; color: white; box-sizing: border-box; font-size: 14px; }
+        
+        .price-display { background: #2c2c2c; padding: 10px; border-radius: 6px; margin: 10px 0; text-align: center; font-weight: bold; font-size: 18px; color: #0088cc; border: 1px dashed #0088cc; }
+        
+        .admin-kpay-info { background: rgba(0, 136, 204, 0.1); border: 1px solid #0088cc; padding: 10px; border-radius: 8px; margin-bottom: 12px; text-align: center; }
+        .admin-kpay-info p { margin: 4px 0; font-size: 14px; }
+        .kpay-num { font-size: 18px; font-weight: bold; color: #0088cc; }
+
+        .qr-box { text-align: center; margin: 15px 0; background: #2b2b2b; padding: 12px; border-radius: 10px; border: 1px solid #444; }
+        .qr-box p { font-size: 12px; color: #aaa; margin: 0 0 8px 0; }
+        .qr-box img { width: 130px; height: 130px; border-radius: 8px; border: 3px solid #0088cc; display: inline-block; }
+
+        .submit-btn { background: #0088cc; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; margin-top: 10px; }
+        .close-btn { background: #444; color: #ccc; border: none; padding: 8px; border-radius: 6px; cursor: pointer; width: 100%; margin-top: 8px; text-align: center; }
+        
+        .ban-message { color: #ff3333; background: rgba(255,51,51,0.1); border: 1px solid #ff3333; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>✈️ Telegram ဝန်ဆောင်မှုများ</h2>
+
+    <div class="box">
+        <h3>Telegram Premium & Channel Services</h3>
+        <p>Premium Accounts, Members, Views နှင့် Emoji Reactions များကို စုံလင်စွာ မှာယူနိုင်ပါသည်</p>
+        <button class="order-btn" onclick="openOrderModal()">မှာယူရန် ဆက်သွားမည်</button>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">🏠 ပင်မစာမျက်နှာသို့ပြန်ရန်</button>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h3>အော်ဒါစာရင်း ဖြည့်သွင်းရန်</h3>
+            
+            <div id="banSection" class="ban-message">
+                ⚠️ သင့်အကောင့်သည် စည်းကမ်းဖောက်ဖျက်မှုကြောင့် စနစ်မှ Ban ခြင်း ခံထားရပါသည်!
+            </div>
+
+            <div id="formSection">
+                <div class="input-group">
+                    <label>ဝန်ဆောင်မှု အမျိုးအစား ရွေးပါ -</label>
+                    <select id="serviceType" onchange="updateMinQuantity(); calculatePrice();">
+                        <optgroup label="⭐ Premium ဝန်ဆောင်မှုများ">
+                            <option value="PremMember" data-price="72.4" data-min="1">Telegram Premium Member (1000 ခု = 72,400 ကျပ်)</option>
+                            <option value="PremBotStar" data-price="79.2" data-min="1000">Telegram Premium Bot Star (1000 ခု = 79,200 ကျပ်)</option>
+                        </optgroup>
+                        
+                        <optgroup label="👥 Member တိုးရန်">
+                            <option value="Member5890" data-price="11.78" data-min="100">Telegram Member [/5890] (1000 ခု = 11,780 ကျပ်)</option>
+                            <option value="MemberMax1" data-price="5.338" data-min="1000">Telegram Member 1 (Max) (1000 ခု = 5,338 ကျပ်)</option>
+                            <option value="MemberLarge3390" data-price="6.78" data-min="100">Telegram Member (လက်ကြီး) [/3390] (1000 ခု = 6,780 ကျပ်)</option>
+                            <option value="MemberLargeMax1" data-price="3470" data-min="1">Telegram Member (လက်ကြီး) 1 (Max) (1 ခု = 3,470 ကျပ်)</option>
+                        </optgroup>
+
+                        <optgroup label="👁️ Post Views (ကြည့်ရှုသူ)">
+                            <option value="ViewFast" data-price="0.046" data-min="100">Telegram Views (အမြန်ရောက်) (1000 ခု = 46 ကျပ်)</option>
+                            <option value="ViewSlow" data-price="0.026" data-min="100">Telegram Views (နည်းနည်းကြာ) (1000 ခု = 26 ကျပ်)</option>
+                        </optgroup>
+
+                        <optgroup label="👍 Emoji Reactions">
+                            <option value="EmojiYes" data-price="0.268" data-min="50">Telegram Emoji (ထောက်ခံသည်) (1000 ခု = 268 ကျပ်)</option>
+                            <option value="EmojiNo" data-price="0.268" data-min="50">Telegram Emoji (ကန့်ကွက်သည်) (1000 ခု = 268 ကျပ်)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label id="qtyLabel">အရေအတွက် ရိုက်ထည့်ပါ -</label>
+                    <input type="number" id="quantity" value="1" min="1" oninput="calculatePrice()">
+                </div>
+
+                <div class="price-display">
+                    ကျသင့်ငွေ: <span id="totalPrice">72,400</span> ကျပ်
+                </div>
+
+                <div class="admin-kpay-info">
+                    <p>wave pay = 09677722989</p>
+                    <p>Kpay နံပါတ်: <span class="kpay-num">09677242611</span></p>
+                    <p>အမည်: <span style="color:#0088cc; font-weight:bold;">Ma Mu Yar</span></p>
+                </div>
+
+                <div class="input-group">
+                    <label id="linkLabel">Telegram Link သို့မဟုတ် Username -</label>
+                    <input type="text" id="targetLink" placeholder="@username သို့မဟုတ် Channel Link">
+                </div>
+
+                <div class="input-group">
+                    <label>ငွေလွှဲသူအမည် သို့မဟုတ် ဖုန်းနံပါတ် -</label>
+                    <input type="text" id="senderName" placeholder="Kpay နာမည် သို့မဟုတ် ဖုန်း">
+                </div>
+
+                <div class="qr-box">
+                    <p>Scan ဖတ်၍ ငွေလွှဲနိုင်ပါသည်</p>
+                    <img src="kpay-qr.jpg" alt="Kpay QR Code" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3233/3233483.png';"> 
+                </div>
+
+                <button class="submit-btn" id="submitBtn" onclick="submitToBot()">အော်ဒါတင်မည် (Bot မှတစ်ဆင့်)</button>
+            </div>
+            
+            <button class="close-btn" onclick="closeOrderModal()">မမှာတော့ပါ</button>
+        </div>
+    </div>
+
+    <script>
+        const bannedUsers = []; 
+
+        function checkBanStatus() {
+            let savedUid = localStorage.getItem("myUserId") || "";
+            if (bannedUsers.includes(savedUid) && savedUid !== "") {
+                document.getElementById("banSection").style.display = "block";
+                document.getElementById("formSection").style.pointerEvents = "none"; 
+                document.getElementById("formSection").style.opacity = "0.1"; 
+                return true;
+            }
+            return false;
+        }
+
+        function openOrderModal() { 
+            document.getElementById('orderModal').style.display = 'flex'; 
+            updateMinQuantity();
+            calculatePrice(); 
+            checkBanStatus(); 
+        }
+        
+        function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
+
+        function updateMinQuantity() {
+            let select = document.getElementById("serviceType");
+            let selectedValue = select.value;
+            let minQty = parseInt(select.options[select.selectedIndex].getAttribute("data-min"));
+            let input = document.getElementById("quantity");
+            let qtyLabel = document.getElementById("qtyLabel");
+            let linkLabel = document.getElementById("linkLabel");
+            
+            input.min = minQty;
+            
+            if (selectedValue.includes("Member5890") || selectedValue.includes("MemberLarge3390") || selectedValue.includes("View")) {
+                qtyLabel.innerText = `အရေအတွက် ရိုက်ထည့်ပါ (${minQty} အထက်ပဲတင်ပါ) -`;
+                if(parseInt(input.value) < minQty) input.value = 1000;
+                linkLabel.innerText = "Telegram Channel သို့မဟုတ် Group/Post Link -";
+                document.getElementById("targetLink").placeholder = "https://t.me/c/xxxxx သို့မဟုတ် Post Link";
+            } else if (selectedValue.includes("Emoji")) {
+                qtyLabel.innerText = `Emoji အရေအတွက် (${minQty} အထက်ပဲတင်ပါ) -`;
+                if(parseInt(input.value) < minQty) input.value = 500;
+                linkLabel.innerText = "Telegram Post Link ထည့်ပေးပါ -";
+                document.getElementById("targetLink").placeholder = "https://t.me/channel_name/123";
+            } else {
+                qtyLabel.innerText = "အရေအတွက် ရိုက်ထည့်ပါ -";
+                input.value = 1;
+                linkLabel.innerText = "Telegram Username သို့မဟုတ် Link -";
+                document.getElementById("targetLink").placeholder = "@username သို့မဟုတ် Link";
+            }
+        }
+        
+        function calculatePrice() {
+            let select = document.getElementById("serviceType");
+            let pricePerUnit = parseFloat(select.options[select.selectedIndex].getAttribute("data-price"));
+            let qty = parseInt(document.getElementById("quantity").value) || 0;
+            let total = Math.round(pricePerUnit * qty); 
+            document.getElementById("totalPrice").innerText = total.toLocaleString();
+        }
+
+        function submitToBot() {
+            if (checkBanStatus()) { return; }
+
+            let select = document.getElementById("serviceType");
+            let service = select.options[select.selectedIndex].text.split(" (")[0];
+            let minQty = parseInt(select.options[select.selectedIndex].getAttribute("data-min"));
+            let qty = document.getElementById("quantity").value;
+            let price = document.getElementById("totalPrice").innerText;
+            let link = document.getElementById('targetLink').value;
+            let sender = document.getElementById('senderName').value;
+
+            if (parseInt(qty) < minQty) {
+                alert(`ကျေးဇူးပြု၍ အရေအတွက်ကို အနည်းဆုံး ${minQty} ခု တင်ပေးပါဗျာ။`);
+                return;
+            }
+
+            if (!link || !sender) {
+                alert("အချက်အလက်များကို ပြည့်စုံစွာ ဖြည့်စွက်ပေးပါဗျာ။");
+                return;
+            }
+
+            let savedName = localStorage.getItem("userLoggedInName") || "မသိရပါ";
+            let savedEmail = localStorage.getItem("userLoggedInEmail") || "အကောင့်မရှိပါ";
+            let savedUid = localStorage.getItem("myUserId") || "မရှိပါ";
+
+            let orderId = Math.floor(100000 + Math.random() * 900000);
+
+            let botToken = "7042253490:AAHBzMr4ri3R2rEoxXKuXbrHSbYjOIt4Sis"; 
+            let chatId = "7778186628"; 
+
+            let text = `📢 အော်ဒါအသစ် ရပါပြီ (Telegram Bot)\n\n` +
+                       `🆔 အော်ဒါနံပါတ်: #${orderId}\n` +
+                       `🛒 ဝန်ဆောင်မှု: ${service}\n` +
+                       `🔢 အရေအတွက်: ${qty}\n` +
+                       `💰 ကျသင့်ငွေ: ${price} ကျပ်\n` +
+                       `🔗 ဝယ်သူ Link/Acc: ${link}\n` +
+                       `👤 Ngwe Hlwal Thu: ${sender}\n\n` +
+                       `-------------------------\n` +
+                       `👤 မှာယူသူအကောင့်နာမည်: ${savedName}\n` +
+                       `📧 မှာယူသူ Gmail: ${savedEmail}\n` +
+                       `🆔 ဝယ်သူ့ User ID: ${savedUid}`;
+
+            document.getElementById("submitBtn").innerText = "ခဏစောင့်ပါ...";
+            document.getElementById("submitBtn").disabled = true;
+
+            let url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
+
+            fetch(url)
+            .then(response => {
+                if(response.ok) {
+                    
+                    // 💾 [ထည့်သွင်းပေးလိုက်သည့်ကုဒ်] အော်ဒါတင်ပြီးတာနဲ့ ဖုန်းထဲမှာ အချိန်နဲ့တကွ သိမ်းဆည်းရန်
+                    let myOrders = JSON.parse(localStorage.getItem("myOrders")) || [];
+                    myOrders.push({ 
+                        id: orderId, 
+                        item: service + " (" + qty + " ခု)", 
+                        status: "စစ်ဆေးနေဆဲ",
+                        time: new Date().getTime() 
+                    });
+                    localStorage.setItem("myOrders", JSON.stringify(myOrders));
+
+                    let successDiv = document.createElement("div");
+                    successDiv.style = "position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#181818; color:white; padding:30px 20px; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.6); width:85%; max-width:320px; text-align:center; z-index:10000; border:2px solid #0088cc; font-family:sans-serif;";
+                    
+                    window.copyOrderId = function(id) {
+                        navigator.clipboard.writeText(id);
+                        let btn = document.getElementById("copyBtn");
+                        btn.innerText = "✓ ကူးယူပြီးပါပြီ";
+                        btn.style.background = "#25f4ee";
+                        btn.style.color = "#000";
+                    };
+
+                    successDiv.innerHTML = `
+                        <div style="width:60px; height:60px; border-radius:50%; background:rgba(37,244,238,0.1); border:2px solid #25f4ee; display:flex; align-items:center; justify-content:center; margin:0 auto 15px auto; color:#25f4ee; font-size:30px; font-weight:bold;">✓</div>
+                        <h3 style="margin:0 0 5px 0; font-size:18px; color:white;">Order Placed!</h3>
+                        <p style="font-size:13px; color:#aaa; margin:0 0 15px 0;">အော်ဒါတင်ခြင်း အောင်မြင်ပါသည်</p>
+                        <div style="background:#222; border-radius:10px; padding:12px; margin-bottom:20px; border:1px solid #333;">
+                            <span style="font-size:12px; color:#666; display:block; margin-bottom:5px;">ORDER ID</span>
+                            <span style="font-size:24px; font-weight:bold; color:#25f4ee; letter-spacing:1px;">#${orderId}</span>
+                            <button id="copyBtn" onclick="copyOrderId('${orderId}')" style="display:block; margin:8px auto 0 auto; background:#333; color:#ccc; border:none; padding:4px 12px; border-radius:4px; font-size:11px; cursor:pointer; font-weight:bold;">📋 Copy ယူမည်</button>
+                        </div>
+                        <button onclick="this.parentElement.remove(); closeOrderModal();" style="background:#0088cc; color:white; border:none; padding:12px; border-radius:8px; width:100%; font-weight:bold; cursor:pointer; font-size:15px; box-shadow:0 4px 10px rgba(0,136,204,0.3);">ပိတ်မည်</button>
+                    `;
+                    document.body.appendChild(successDiv);
+                } else {
+                    alert("အော်ဒါပို့ရတာ မအောင်မြင်ပါ။");
+                }
+            })
+            .catch(error => {
+                alert("အင်တာနက်ချိတ်ဆက်မှု မရှိပါ သို့မဟုတ် အမှားအယွင်းရှိနေပါသည်။");
+            })
+            .finally(() => {
+                document.getElementById("submitBtn").innerText = "အော်ဒါတင်မည်";
+                document.getElementById("submitBtn").disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

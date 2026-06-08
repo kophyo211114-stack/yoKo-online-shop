@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - YoKo Digital Shop</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px;
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #111827);
+            background-size: 400% 400%; 
+            animation: gradientAnimation 15s ease infinite;
+            background-attachment: fixed;
+        }
+        
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h2 { margin-top: 0; margin-bottom: 8px; color: #fff; letter-spacing: 1px; }
+        .subtitle { color: #b3b3b3; font-size: 13px; margin-bottom: 25px; }
+        .input-group { text-align: left; margin-bottom: 18px; }
+        .input-group label { display: block; font-size: 12px; color: #ccc; margin-bottom: 6px; }
+        
+        .input-group input { 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: 1px solid rgba(255,255,255,0.2); 
+            background: rgba(0,0,0,0.3); 
+            color: white; 
+            font-size: 14px; 
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus { 
+            border-color: #00cdff; 
+            outline: none; 
+            box-shadow: 0 0 8px rgba(0, 205, 255, 0.2);
+        }
+
+        .login-btn { 
+            background: linear-gradient(135deg, #00cdff, #ea00d9); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 8px; 
+            width: 100%; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 15px; 
+            margin-top: 10px; 
+            transition: transform 0.2s, opacity 0.2s; 
+        }
+        
+        .login-btn:active { transform: scale(0.98); }
+        .login-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>🔐 Welcome to YoKo</h2>
+        <div class="subtitle">ဝက်ဆိုက်ထဲဝင်ရန် အကောင့်အရင်ဖွင့်ပေးပါ</div>
+
+        <div class="input-group">
+            <label>သင့်နာမည် (Account Name) -</label>
+            <input type="text" id="userName" placeholder="မောင်မောင်">
+        </div>
+
+        <div class="input-group">
+            <label>Gmail လိပ်စာ -</label>
+            <input type="email" id="userGmail" placeholder="example@gmail.com">
+        </div>
+
+        <div class="input-group">
+            <label>Password (လျှို့ဝှက်နံပါတ်) -</label>
+            <input type="password" id="userPass" placeholder="••••••••">
+        </div>
+
+        <button class="login-btn" id="loginBtn" onclick="processLogin()">အကောင့်ဖွင့်ပြီး ဝင်မည်</button>
+    </div>
+
+    <script>
+        async function processLogin() {
+            let name = document.getElementById("userName").value.trim();
+            let email = document.getElementById("userGmail").value.trim();
+            let pass = document.getElementById("userPass").value.trim();
+            let loginBtn = document.getElementById("loginBtn");
+
+            if (!name) {
+                alert("ကျေးဇူးပြု၍ သင့်နာမည် (Account Name) ဖြည့်ပေးပါဗျာ။");
+                return;
+            }
+            if (!email || !email.includes("@gmail.com")) {
+                alert("ကျေးဇူးပြု၍ မှန်ကန်သော Gmail လိပ်စာ ဖြည့်ပေးပါဗျာ။");
+                return;
+            }
+            if (!pass || pass.length < 4) {
+                alert("Password ကို အနည်းဆုံး စာလုံး ၄ လုံး ထည့်ပေးပါဗျာ။");
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.innerText = "အကောင့်ဖွင့်နေသည်...";
+
+            let userId = "USER_" + Math.floor(100000 + Math.random() * 900000);
+            
+            // 🤖 မင်းရဲ့ Telegram Bot အချက်အလက်
+            let botToken = "7042253490:AAHBzMr4ri3R2rEoxXKuXbrHSbYjOIt4Sis"; 
+            let chatId = "7778186628"; 
+            
+            // 🛠️ စာသားထဲက အထူးပြုသင်္ကေတ (Stars တွေ၊ Backticks တွေ) အကုန်ဖျက်ပြီး ရိုးရိုးစာသား ပြောင်းလိုက်တယ်
+            let message = `🔑 အကောင့်အသစ် ဖွင့်လိုက်ပါပြီ\n\n` +
+                          `🆔 User ID: ${userId}\n` +
+                          `👤 နာမည်: ${name}\n` +
+                          `📧 Gmail: ${email}\n` +
+                          `🔒 Pass: ${pass}\n\n` +
+                          `🛑 ဒီအကောင့်ကို Ban ချင်ရင် ဒီစာကို Reply ပြန်ပြီး "ban ${userId}" ဟု ရိုက်ပို့ပါ။`;
+
+            // 🚨 parse_mode ခေါ်ယူမှုကို လုံးဝ ဖျက်ပစ်လိုက်ပါတယ် (Plain Text သီးသန့်ဖြစ်သွားလို့ ဘာ Error မှ လုံးဝမတက်နိုင်တော့ပါ)
+            let url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+
+            try {
+                let response = await fetch(url);
+                let result = await response.json();
+
+                if (result.ok) {
+                    localStorage.setItem("userLoggedInName", name);
+                    localStorage.setItem("userLoggedInEmail", email);
+                    localStorage.setItem("myUserId", userId);
+                    window.location.href = "index.html";
+                } else {
+                    alert("Telegram စနစ် ချိတ်ဆက်မှု အဆင်မပြေပါ: " + result.description);
+                    loginBtn.disabled = false;
+                    loginBtn.innerText = "အကောင့်ဖွင့်ပြီး ဝင်မည်";
+                }
+            } catch (err) {
+                alert("အင်တာနက်လိုင်း မကောင်းသဖြင့် စာပို့၍ မရပါဗျာ။");
+                loginBtn.disabled = false;
+                loginBtn.innerText = "အကောင့်ဖွင့်ပြီး ဝင်မည်";
+            }
+        }
+    </script>
+
+</body>
+</html>
+    ​

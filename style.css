@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+
+/* 🎨 အလိုအလျောက် အရောင်ပြောင်းမယ့် နောက်ခံစနစ် */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    text-align: center; 
+    margin: 0; 
+    padding: 20px;
+    min-height: 100vh;
+    color: white;
+
+    /* 🌈 ရောင်စုံ Gradient (အပြာ၊ ခရမ်း၊ ပန်းရောင် စပ်ထားတာ) */
+    background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #111827);
+    background-size: 400% 400%; 
+    
+    /* 🎬 Animation ချိတ်ဆက်တာ */
+    animation: gradientAnimation 15s ease infinite;
+    background-attachment: fixed;
+}
+
+/* 🎥 အရောင်တွေကို လှုပ်ရှားစေမယ့် ကုဒ် */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 { 
+    color: #ffffff; 
+    font-size: 28px; 
+    margin-bottom: 5px; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.subtitle { color: #b3b3b3; font-size: 14px; margin-bottom: 30px; }
+
+.grid-container { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
+/* ✨ မှန်ကြည်ပြားလို Glassmorphism Card ဒီဇိုင်း */
+.menu-card {
+    width: 85%; max-width: 350px; padding: 20px; border-radius: 16px; cursor: pointer;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); 
+    backdrop-filter: blur(4px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.4); }
+.menu-card:active { transform: scale(0.98); }
+
+.menu-card img { 
+    width: 65px; height: 65px; border-radius: 50%; background: white; padding: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    object-fit: cover;
+}
+
+.menu-card h3 { margin: 12px 0 6px 0; font-size: 20px; font-weight: 600; }
+.menu-card p { margin: 0; font-size: 13px; opacity: 0.9; }
+
+/* ရောင်စုံ Gradient Class များ */
+.tiktok-card { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+.telegram-card { background: linear-gradient(135deg, #12c2e9, #c471ed, #f64f59); }
+.picsart-card { background: linear-gradient(135deg, #00cdff, #ea00d9); }
+.netflix-card { background: linear-gradient(135deg, #e50914, #141414); }
+.canva-card { background: linear-gradient(135deg, #00c4cc, #7d2ae8); }
+.alight-card { background: linear-gradient(135deg, #1db954, #3a7bd5); }
+.spotify-card { background: linear-gradient(135deg, #1db954, #191414); }
+.gemini-card { background: linear-gradient(135deg, #4285f4, #9b51e0); }

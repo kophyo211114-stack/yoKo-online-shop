@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px;
+            min-height: 100vh;
+            color: white;
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #111827);
+            background-size: 400% 400%; 
+            animation: gradientAnimation 15s ease infinite;
+            background-attachment: fixed;
+        }
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .history-box { 
+            background: rgba(30, 30, 30, 0.6); 
+            padding: 25px 20px; 
+            border-radius: 16px; 
+            margin: 20px auto; 
+            max-width: 350px; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); 
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+        .title { font-size: 22px; font-weight: bold; color: #00cdff; text-align: center; margin-top: 0; margin-bottom: 20px; }
+        .history-item { background: #18181a; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #333; font-size: 13px; line-height: 1.6; }
+        
+        /* 🟡 စစ်ဆေးနေဆဲ Badge */
+        .status-pending { float: right; background: rgba(255, 170, 0, 0.15); color: #ffaa00; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        /* 🟢 အတည်ပြုပြီးပါပြီ Badge */
+        .status-success { float: right; background: rgba(0, 205, 255, 0.15); color: #00cdff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        
+        .back-btn { background: linear-gradient(135deg, #00cdff, #fe0979); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="history-box">
+        <div class="title">📦 မှာယူထားသော အော်ဒါများ</div>
+        <div id="historyList"></div>
+        <button class="back-btn" onclick="window.location.href='index.html'">🏠 ပင်မစာမျက်နှာသို့ပြန်ရန်</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+            let historyList = document.getElementById("historyList");
+            let myOrders = JSON.parse(localStorage.getItem("myOrders")) || [];
+
+            if (myOrders.length === 0) {
+                historyList.innerHTML = `<p style="color:#888; text-align:center; font-size:14px; margin:20px 0;">မှာယူထားသော အော်ဒါမှတ်တမ်း မရှိသေးပါဗျာ။</p>`;
+            } else {
+                let htmlContent = "";
+                let currentTime = new Date().getTime(); // အခုလက်ရှိအချိန်ကို ယူတယ်
+
+                myOrders.reverse().forEach(order => {
+                    // အော်ဒါတင်ခဲ့တဲ့အချိန် မရှိသေးရင် အခုအချိန်ကိုပဲ ထည့်လိုက်မယ်
+                    if (!order.time) {
+                        order.time = new Date().getTime();
+                    }
+
+                    // မိနစ် ၁၀ (၁၀ မိနစ် x ၆၀ စက္ကန့် x ၁၀၀၀ မီလီစက္ကန့်) ကျော်သွားပြီလား စစ်တယ်
+                    let tenMinutes = 10 * 60 * 1000; 
+                    let currentStatus = order.status;
+                    let badgeClass = "status-pending";
+
+                    if (currentTime - order.time > tenMinutes) {
+                        currentStatus = "အတည်ပြုပြီးပါပြီ";
+                        badgeClass = "status-success";
+                    }
+
+                    htmlContent += `
+                        <div class="history-item">
+                            <span class="${badgeClass}">${currentStatus}</span>
+                            <div style="font-weight: bold; color: #00cdff; margin-bottom: 4px;">${order.item}</div>
+                            <div style="color: #aaa; font-size: 12px;">Order ID: #${order.id}</div>
+                            <div style="color: #666; font-size: 11px; margin-top: 5px;">⚠️ လုပ်ငန်းစဉ် ပြီးမြောက်ပါက သင့်ထံ စနစ်မှ ဆက်သွယ်ပေးပါမည်။</div>
+                        </div>
+                    `;
+                });
+                historyList.innerHTML = htmlContent;
+            }
+        }
+    </script>
+</body>
+</html>

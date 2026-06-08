@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Advanced Services</title>
+    <style>
+        body { background: linear-gradient(135deg, #0b0b1a, #161632); color: white; padding: 20px; text-align: center; font-family: sans-serif; }
+        .box { background: rgba(255, 255, 255, 0.03); padding: 20px; border-radius: 16px; margin: 15px auto; max-width: 350px; box-shadow: 0 4px 20px rgba(122, 153, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .order-btn { background: linear-gradient(135deg, #4285f4, #9b51e0); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3); }
+        .back-btn { background: #222; color: #ccc; border: 1px solid #444; padding: 8px 15px; border-radius: 20px; cursor: pointer; margin-top: 20px; font-size: 14px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 5, 15, 0.9); align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+        .modal-content { background: #131326; padding: 20px; border-radius: 20px; max-width: 360px; width: 100%; text-align: left; box-shadow: 0 5px 30px rgba(0,0,0,0.7); overflow-y: auto; max-height: 90vh; border: 1px solid #2a2a4e; }
+        .modal h3 { margin-top: 0; background: linear-gradient(135deg, #34a853, #4285f4, #9b51e0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; font-size: 20px; font-weight: bold; }
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 13px; color: #9aa0a6; margin-bottom: 5px; }
+        .input-group input { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #3c4043; background: #202124; color: white; box-sizing: border-box; font-size: 14px; }
+        .input-group input:focus { border-color: #4285f4; outline: none; box-shadow: 0 0 8px rgba(66, 133, 244, 0.2); }
+        
+        .price-display { background: rgba(66, 133, 244, 0.1); padding: 12px; border-radius: 8px; margin: 10px 0; text-align: center; font-weight: bold; font-size: 19px; color: #8ab4f8; border: 1px dashed #4285f4; }
+        
+        .admin-kpay-info { background: rgba(155, 81, 224, 0.08); border: 1px solid #9b51e0; padding: 12px; border-radius: 8px; margin-bottom: 12px; text-align: center; }
+        .admin-kpay-info p { margin: 4px 0; font-size: 14px; color: #e8eaed; }
+        .kpay-num { font-size: 18px; font-weight: bold; color: #c58af9; }
+
+        .qr-box { text-align: center; margin: 15px 0; background: #202124; padding: 12px; border-radius: 10px; border: 1px solid #3c4043; }
+        .qr-box p { font-size: 12px; color: #9aa0a6; margin: 0 0 8px 0; }
+        .qr-box img { width: 130px; height: 130px; border-radius: 8px; border: 3px solid #4285f4; display: inline-block; }
+
+        .submit-btn { background: linear-gradient(135deg, #4285f4, #9b51e0); color: white; border: none; padding: 12px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; font-size: 15px; margin-top: 10px; box-shadow: 0 4px 10px rgba(155, 81, 224, 0.2); }
+        .close-btn { background: #303134; color: #9aa0a6; border: none; padding: 9px; border-radius: 20px; cursor: pointer; width: 100%; margin-top: 8px; text-align: center; font-size: 14px; }
+        
+        .ban-message { color: #ff6b6b; background: rgba(255,107,107,0.1); border: 1px solid #ff6b6b; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h2>✨ Gemini Advanced ဝန်ဆောင်မှုများ</h2>
+
+    <div class="box">
+        <h3>Gemini Advanced (1 Year)</h3>
+        <p>Google ၏ အစွမ်းထက်ဆုံး AI Model 1.5 Pro ကို အသုံးပြုနိုင်မည့်အပြင် Google One 2TB Storage ပါဝင်သော Premium Account ကို ၁ နှစ်စာ ရရှိပါမည်</p>
+        <button class="order-btn" onclick="openOrderModal()">မှာယူရန် ဆက်သွားမည်</button>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">🏠 ပင်မစာမျက်နှာသို့ပြန်ရန်</button>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h3>အော်ဒါစာရင်း ဖြည့်သွင်းရန်</h3>
+            
+            <div id="banSection" class="ban-message">
+                ⚠️ သင့်အကောင့်သည် စည်းကမ်းဖောက်ဖျက်မှုကြောင့် စနစ်မှ Ban ခြင်း ခံထားရပါသည်!
+            </div>
+
+            <div id="formSection">
+                <div class="price-display">
+                    ကျသင့်ငွေ: <span id="totalPrice">32,000</span> ကျပ်
+                </div>
+
+                <div class="admin-kpay-info">
+                    <p>wave pay = 09677722989</p>
+                    <p>Kpay နံပါတ်: <span class="kpay-num">09677242611</span></p>
+                    <p>အမည်: <span style="color:#c58af9; font-weight:bold;">Ma Mu Yar</span></p>
+                </div>
+
+                <div class="input-group">
+                    <label>ငွေလွှဲသူအမည် သို့မဟုတ် ဖုန်းနံပါတ် -</label>
+                    <input type="text" id="senderName" placeholder="Kpay နာမည် သို့မဟုတ် ဖုန်း">
+                </div>
+
+                <div class="qr-box">
+                    <p>Scan ဖတ်၍ ငွေလွှဲနိုင်ပါသည်</p>
+                    <img src="kpay-qr.jpg" alt="Kpay QR Code" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3233/3233483.png';"> 
+                </div>
+
+                <button class="submit-btn" id="submitBtn" onclick="submitToBot()">အော်ဒါတင်မည် (Bot မှတစ်ဆင့်)</button>
+            </div>
+            
+            <button class="close-btn" onclick="closeOrderModal()">မမှာတော့ပါ</button>
+        </div>
+    </div>
+
+    <script>
+        const bannedUsers = ["လိမ်တဲ့သူ့ID_ဒီမှာထည့်ရန်"]; 
+
+        function checkBanStatus() {
+            let savedUid = localStorage.getItem("myUserId") || "";
+            if (bannedUsers.includes(savedUid) && savedUid !== "") {
+                document.getElementById("banSection").style.display = "block";
+                document.getElementById("formSection").style.pointerEvents = "none"; 
+                document.getElementById("formSection").style.opacity = "0.1"; 
+                return true;
+            }
+            return false;
+        }
+
+        function openOrderModal() { 
+            document.getElementById('orderModal').style.display = 'flex'; 
+            checkBanStatus(); 
+        }
+        
+        function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
+
+        function submitToBot() {
+            if (checkBanStatus()) { return; }
+
+            let sender = document.getElementById('senderName').value;
+
+            if (!sender) {
+                alert("ငွေလွှဲသူအချက်အလက်ကို ဖြည့်စွက်ပေးပါဗျာ။");
+                return;
+            }
+
+            let savedName = localStorage.getItem("userLoggedInName") || "မသိရပါ";
+            let savedEmail = localStorage.getItem("userLoggedInEmail") || "အကောင့် Gmail ရှာမတွေ့ပါ";
+            let savedUid = localStorage.getItem("myUserId") || "မရှိပါ";
+
+            let orderId = Math.floor(100000 + Math.random() * 900000);
+
+            let botToken = "7042253490:AAHBzMr4ri3R2rEoxXKuXbrHSbYjOIt4Sis"; 
+            let chatId = "7778186628"; 
+
+            let text = `📢 အော်ဒါအသစ် ရပါပြီ (Gemini Advanced)\n\n` +
+                       `🆔 အော်ဒါနံပါတ်: #${orderId}\n` +
+                       `🛒 ဝန်ဆောင်မှု: Gemini Advanced (1 Year)\n` +
+                       `💰 ကျသင့်ငွေ: 32,000 ကျပ်\n` +
+                       `📧 ဝယ်သူ့ Google Gmail: ${savedEmail}\n` +
+                       `👤 Ngwe Hlwal Thu: ${sender}\n\n` +
+                       `-------------------------\n` +
+                       `👤 မှာယူသူအကောင့်နာမည်: ${savedName}\n` +
+                       `🆔 ဝယ်သူ့ User ID: ${savedUid}`;
+
+            document.getElementById("submitBtn").innerText = "ခဏစောင့်ပါ...";
+            document.getElementById("submitBtn").disabled = true;
+
+            let url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
+
+            fetch(url)
+            .then(response => {
+                if(response.ok) {
+                    
+                    // 💾 ဖုန်းထဲမှာ အချိန်နှင့်တကွ အော်ဒါမှတ်တမ်းသိမ်းဆည်းရန်
+                    let myOrders = JSON.parse(localStorage.getItem("myOrders")) || [];
+                    myOrders.push({ 
+                        id: orderId, 
+                        item: "Gemini Advanced (1 Year)", 
+                        status: "စစ်ဆေးနေဆဲ",
+                        time: new Date().getTime() 
+                    });
+                    localStorage.setItem("myOrders", JSON.stringify(myOrders));
+
+                    let successDiv = document.createElement("div");
+                    successDiv.style = "position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#0f0f1e; color:white; padding:30px 20px; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.8); width:85%; max-width:320px; text-align:center; z-index:10000; border:2px solid #4285f4; font-family:sans-serif;";
+                    
+                    window.copyOrderId = function(id) {
+                        navigator.clipboard.writeText(id);
+                        let btn = document.getElementById("copyBtn");
+                        btn.innerText = "✓ ကူးယူပြီးပါပြီ";
+                        btn.style.background = "#25f4ee";
+                        btn.style.color = "#000";
+                    };
+
+                    successDiv.innerHTML = `
+                        <div style="width:60px; height:60px; border-radius:50%; background:rgba(66,133,244,0.1); border:2px solid #4285f4; display:flex; align-items:center; justify-content:center; margin:0 auto 15px auto; color:#8ab4f8; font-size:30px; font-weight:bold;">✓</div>
+                        <h3 style="margin:0 0 5px 0; font-size:18px; color:white;">Order Placed!</h3>
+                        <p style="font-size:13px; color:#aaa; margin:0 0 15px 0;">အော်ဒါတင်ခြင်း အောင်မြင်ပါသည်</p>
+                        <div style="background:#1a1a2e; border-radius:10px; padding:12px; margin-bottom:15px; border:1px solid #2a2a4e;">
+                            <span style="font-size:12px; color:#9aa0a6; display:block; margin-bottom:5px;">ORDER ID</span>
+                            <span style="font-size:24px; font-weight:bold; color:#8ab4f8; letter-spacing:1px;">#${orderId}</span>
+                            <button id="copyBtn" onclick="copyOrderId('${orderId}')" style="display:block; margin:8px auto 0 auto; background:#303134; color:#ccc; border:none; padding:4px 12px; border-radius:4px; font-size:11px; cursor:pointer; font-weight:bold;">📋 Copy ယူမည်</button>
+                        </div>
+                        <div style="background: rgba(255, 170, 0, 0.1); border: 1px solid #ffaa00; padding: 10px; border-radius: 8px; font-size: 13px; color: #ffaa00; margin-bottom: 20px; line-height: 1.5; text-align: center; font-weight: bold;">
+                            ⚠️ မကြာမီအချိန်အတွင်း သင့် Gmail ထံသို့ Gemini Advanced ဖိတ်ခေါ်ချက်လင့်ခ် ပို့ပေးပါမည်။
+                        </div>
+                        <button onclick="this.parentElement.remove(); closeOrderModal();" style="background: linear-gradient(135deg, #4285f4, #9b51e0); color:white; border:none; padding:12px; border-radius:25px; width:100%; font-weight:bold; cursor:pointer; font-size:15px;">ပိတ်မည်</button>
+                    `;
+                    document.body.appendChild(successDiv);
+                } else {
+                    alert("အော်ဒါပို့ရတာ မအောင်မြင်ပါ။");
+                }
+            })
+            .catch(error => {
+                alert("အင်တာနက်ချိတ်ဆက်မှု မရှိပါ သို့မဟုတ် အမှားအယွင်းရှိနေပါသည်။");
+            })
+            .finally(() => {
+                document.getElementById("submitBtn").innerText = "အော်ဒါတင်မည်";
+                document.getElementById("submitBtn").disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoKo Online Shop</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* 🌟 ဆိုင်နာမည်ကို ပိုမိုခေတ်မှီပြီး လှပစေရန် Style များ */
+        .shop-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-top: 30px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #00cdff, #fe0979);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 205, 255, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ✉️ စာအိတ်ခလုတ်လေး (Mini Size အသစ် - ခေါင်းစဉ်ဘေးကွက်တိပေါ်ရန်) */
+        .msg-icon-btn {
+            position: absolute; 
+            top: 38px;          
+            right: 15px;         
+            width: 34px;  
+            height: 34px; 
+            background: rgba(255, 255, 255, 0.1); 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 999;
+            transition: 0.3s;
+        }
+        .msg-icon-btn:hover {
+            border-color: #00cdff;
+            transform: scale(1.05);
+        }
+        .msg-icon-btn svg {
+            width: 16px;  
+            height: 16px;
+            fill: #00cdff; 
+        }
+        /* 🔔 အနီစက်လေး */
+        .badge-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 6px;
+            height: 6px;
+            background: #fe0979;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #fe0979;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="position: relative; max-width: 420px; margin: 0 auto; text-align: center; padding: 0 50px 0 20px;">
+        <h1 class="shop-title">🛒 YoKo Online Shop</h1>
+        
+        <div class="msg-icon-btn" onclick="checkLoginAndGo('history.html')">
+            <span class="badge-dot"></span>
+            <svg viewBox="0 0 24 24">
+                <path d="M20,4H4C2.9,4,2,4.9,2,6v12c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V6C22,4.9,21.1,4,20,4z M20,8l-8,5L4,8V6l8,5l8-5V8z"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="subtitle">လိုချင်သော ဝန်ဆောင်မှုကို နှိပ်၍ အော်ဒါမှာယူနိုင်ပါသည်</div>
+
+    <div class="grid-container">
+        
+        <div class="menu-card tiktok-card" onclick="checkLoginAndGo('tiktok.html')">
+            <img src="https://cdn-icons-png.flaticon.com/512/3046/3046124.png" alt="TikTok">
+            <h3>TikTok </h3>
+            <p>Views, Likes, Followers အမြန်တက်စေရမည်</p>
+        </div>
+
+        <div class="menu-card telegram-card" onclick="checkLoginAndGo('telegram.html')">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram">
+            <h3>Telegram </h3>
+            <p>1 Month / 1 Year တရားဝင် အကောင့်များ</p>
+        </div>
+
+        <div class="menu-card" style="background: linear-gradient(135deg, #00cdff, #ea00d9);" onclick="checkLoginAndGo('picsart.html')">
+            <img src="PicsArt.png" alt="PicsArt">
+            <h3>PicsArt Gold</h3>
+            <p>ဓာတ်ပုံတည်းဖြတ်ရန် Premium ဗားရှင်း</p>
+        </div>
+
+        <div class="menu-card" style="background: linear-gradient(135deg, #e50914, #141414);" onclick="checkLoginAndGo('netflix.html')">
+            <img src="https://cdn-icons-png.flaticon.com/512/5977/5977590.png" alt="Netflix">
+            <h3>Netflix Premium</h3>
+            <p>ရုပ်ရှင်ချစ်သူများအတွက် 4K UHD အကောင့်များ</p>
+        </div>
+
+        <div class="menu-card" style="background: linear-gradient(135deg, #00c4cc, #7d2ae8);" onclick="checkLoginAndGo('canva.html')">
+            <img src="canva.jpeg" alt="Canva">
+            <h3>Canva Pro</h3>
+            <p>Design ဆွဲရန် သီးသန့် Pro အကောင့်များ</p>
+        </div>
+
+        <div class="menu-card" style="background: linear-gradient(135deg, #1db954, #3a7bd5);" onclick="checkLoginAndGo('alight.html')">
+            <img src="alight motion.png" alt="Alight Motion">
+            <h3>Alight Motion Pro</h3>
+            <p>Video Motion အမိုက်စား လုပ်ချင်သူများအတွက်</p>
+        </div>
+
+        <div class="menu-card" style="background: linear-gradient(135deg, #1db954, #191414);" onclick="checkLoginAndGo('spotify.html')">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174872.png" alt="Spotify">
+            <h3>Spotify Premium</h3>
+            <p>ကြော်ငြာမပါဘဲ သီချင်းနားထောင်ရန်</p>
+        </div>
+
+        <div class="menu-card" style="background: linear-gradient(135deg, #4285f4, #9b51e0);" onclick="checkLoginAndGo('gemini.html')">
+            <img src="gemini.png" alt="Gemini">
+            <h3>Gemini Advanced</h3>
+            <p>ဉာဏ်ရည်တု AI စနစ်သုံး Advanced ဗားရှင်း</p>
+        </div>
+
+    </div>
+
+    <script>
+        const bannedUsers = ["လိမ်တဲ့သူ့ID_ဒီမှာထည့်ရန်"]; 
+
+        function checkBanStatus() {
+            let savedUid = localStorage.getItem("myUserId") || "";
+
+            if (bannedUsers.includes(savedUid) && savedUid !== "") {
+                document.body.innerHTML = `
+                    <div style="position:fixed; top:0; left:0; width:100%; height:100%; background:#111; color:#ff3333; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-family:sans-serif; padding:20px; box-sizing:border-box; z-index:99999;">
+                        <div style="font-size:60px; margin-bottom:20px;">🚫</div>
+                        <h2 style="margin:0 0 10px 0; color:white; letter-spacing:1px;">ACCESS DENIED</h2>
+                        <p style="font-size:15px; color:#aaa; max-width:360px; line-height:1.6; margin:0;">
+                            သင့်အကောင့်သည် စည်းကမ်းဖောက်ဖျက်မှု (သို့မဟုတ်) လိမ်လည်မှုကြောင့် စနစ်မှ <span style="color:#ff3333; font-weight:bold;">Ban</span> ခြင်း ခံထားရသဖြင့် မည်သည့်ဝန်ဆောင်မှုကိုမျှ ဝင်ရောက်ခွင့်မရှိတော့ပါ။
+                        </p>
+                    </div>
+                `;
+                return true;
+            }
+            return false;
+        }
+
+        window.onload = function() {
+            checkBanStatus();
+        };
+
+        function checkLoginAndGo(pageName) {
+            if (checkBanStatus()) return; 
+
+            let savedEmail = localStorage.getItem("userLoggedInEmail");
+
+            if (!savedEmail) {
+                alert("⚠️ ဝန်ဆောင်မှုများ မှာယူနိုင်ရန် အရင်ဆုံး အကောင့်ဖွင့် / Login ဝင်ပေးပါဗျာ။");
+                window.location.href = "login.html";
+            } else {
+                window.location.href = pageName;
+            }
+        }
+    </script>
+</body>
+</html>
